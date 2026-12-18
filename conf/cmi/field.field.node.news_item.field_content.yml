@@ -5,6 +5,7 @@ dependencies:
   config:
     - field.storage.node.field_content
     - node.type.news_item
+    - paragraphs.paragraphs_type.banner
     - paragraphs.paragraphs_type.image
     - paragraphs.paragraphs_type.remote_video
     - paragraphs.paragraphs_type.text
