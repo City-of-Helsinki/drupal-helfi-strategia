@@ -1,5 +1,3 @@
-// biome-ignore-all lint/correctness/useExhaustiveDependencies: @todo UHF-12501
-
 import type { estypes } from '@elastic/elasticsearch';
 import { useAtomValue, useSetAtom } from 'jotai';
 import { useEffect } from 'react';
