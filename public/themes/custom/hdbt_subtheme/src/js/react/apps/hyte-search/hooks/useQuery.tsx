@@ -1,4 +1,3 @@
-// biome-ignore-all lint/style/noNonNullAssertion: @todo UHF-12501
 import type { estypes } from '@elastic/elasticsearch';
 import { useAtomValue } from 'jotai';
 import { useMemo } from 'react';
@@ -29,10 +28,9 @@ export const useQuery = (): estypes.SearchRequest | null => {
       },
     ];
 
-    if (submittedState[Components.THEME]?.length) {
-      filter.push({
-        terms: { [IndexFields.NAME_SYNONYMS]: submittedState[Components.THEME]!.map((theme) => theme.value) },
-      });
+    const themes = submittedState[Components.THEME];
+    if (themes?.length) {
+      filter.push({ terms: { [IndexFields.NAME_SYNONYMS]: themes.map((theme) => theme.value) } });
     }
 
     const unknownCoordinates =

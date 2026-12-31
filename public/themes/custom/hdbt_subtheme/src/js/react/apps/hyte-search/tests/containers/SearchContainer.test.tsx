@@ -9,13 +9,14 @@ vi.mock('swr/immutable', () => ({
 
 describe('SearchContainer.tsx', () => {
   it('Renders the form and the loading placeholder before initialization', () => {
-    render(
+    const { container } = render(
       <TestProvider initialValues={[]}>
         <SearchContainer />
       </TestProvider>,
     );
 
-    expect(screen.getByRole('search')).toBeTruthy();
+    // jsdom does not map the <search> element to the search role yet.
+    expect(container.querySelector('search > form')).toBeTruthy();
     expect(screen.getByText('Search results are loading')).toBeTruthy();
   });
 });
